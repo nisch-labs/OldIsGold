@@ -7,13 +7,20 @@ struct PDFViewerView: View {
 
     @Environment(\.modelContext) private var modelContext
     @Query private var favorites: [FavoritePaper]
+    @Query private var downloads: [DownloadedPaper]
+    @Query private var recents: [RecentlyOpenedPaper]
 
     @State private var document: PDFDocument?
     @State private var loadError: String?
     @State private var isLoading = true
+    @State private var isDownloading = false
 
     private var isFavorited: Bool {
         favorites.contains(where: { $0.paperId == paper.id })
+    }
+
+    private var isDownloaded: Bool {
+        downloads.contains(where: { $0.paperId == paper.id })
     }
 
     var body: some View {
@@ -42,7 +49,18 @@ struct PDFViewerView: View {
                         .foregroundStyle(DS.Palette.ink500)
                 }
             }
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                Button(action: toggleDownload) {
+                    if isDownloading {
+                        ProgressView()
+                            .controlSize(.small)
+                    } else {
+                        Image(systemName: isDownloaded ? "arrow.down.circle.fill" : "arrow.down.circle")
+                            .foregroundStyle(isDownloaded ? DS.Palette.blue : DS.Palette.ink700)
+                    }
+                }
+                .disabled(isDownloading)
+
                 Button(action: toggleFavorite) {
                     Image(systemName: isFavorited ? "bookmark.fill" : "bookmark")
                         .foregroundStyle(isFavorited ? DS.Palette.blue : DS.Palette.ink700)
@@ -50,6 +68,7 @@ struct PDFViewerView: View {
             }
         }
         .task { await load() }
+        .onAppear { recordOpen() }
         .hideTabBar()
     }
 
@@ -76,6 +95,15 @@ struct PDFViewerView: View {
     private func load() async {
         isLoading = true
         loadError = nil
+
+        if DownloadStore.exists(paperId: paper.id),
+           let data = try? Data(contentsOf: DownloadStore.fileURL(for: paper.id)),
+           let doc = PDFDocument(data: data) {
+            document = doc
+            isLoading = false
+            return
+        }
+
         do {
             let (data, _) = try await URLSession.shared.data(from: paper.pdfURL)
             if let doc = PDFDocument(data: data) {
@@ -89,11 +117,48 @@ struct PDFViewerView: View {
         isLoading = false
     }
 
+    private func recordOpen() {
+        if let existing = recents.first(where: { $0.paperId == paper.id }) {
+            existing.openedAt = .now
+        } else {
+            modelContext.insert(RecentlyOpenedPaper(paper: paper))
+        }
+        try? modelContext.save()
+    }
+
     private func toggleFavorite() {
         if let existing = favorites.first(where: { $0.paperId == paper.id }) {
             modelContext.delete(existing)
         } else {
             modelContext.insert(FavoritePaper(paper: paper))
+        }
+    }
+
+    private func toggleDownload() {
+        if let existing = downloads.first(where: { $0.paperId == paper.id }) {
+            DownloadStore.delete(paperId: paper.id)
+            modelContext.delete(existing)
+            try? modelContext.save()
+            return
+        }
+        Task { await download() }
+    }
+
+    private func download() async {
+        isDownloading = true
+        defer { isDownloading = false }
+        do {
+            let (data, _) = try await URLSession.shared.data(from: paper.pdfURL)
+            _ = try DownloadStore.save(data, paperId: paper.id)
+            let record = DownloadedPaper(
+                paper: paper,
+                localFileName: DownloadStore.fileName(for: paper.id),
+                fileSizeBytes: data.count
+            )
+            modelContext.insert(record)
+            try? modelContext.save()
+        } catch {
+            // Silent fail — UI just stays in "not downloaded" state.
         }
     }
 }

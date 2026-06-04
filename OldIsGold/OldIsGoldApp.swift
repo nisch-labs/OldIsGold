@@ -18,6 +18,7 @@ struct OldIsGoldApp: App {
             FavoritePaper.self,
             DownloadedPaper.self,
             UserPreferences.self,
+            RecentlyOpenedPaper.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
         do {

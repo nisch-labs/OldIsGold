@@ -57,6 +57,7 @@ struct SearchView: View {
                 .foregroundStyle(DS.Palette.ink500)
             TextField("Find papers, subjects, years…", text: $query)
                 .font(DS.Typography.body())
+                .foregroundStyle(DS.Palette.ink900)
                 .submitLabel(.search)
             if !query.isEmpty {
                 Button { query = "" } label: {

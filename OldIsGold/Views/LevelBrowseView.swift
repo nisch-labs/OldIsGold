@@ -4,7 +4,12 @@ struct LevelBrowseView: View {
     let level: ExamLevel
     @Environment(\.paperCatalog) private var catalog
     @State private var subjects: [Subject] = []
+    @State private var allPapers: [Paper] = []
     @State private var isLoading = true
+
+    private var paperCountsBySubject: [String: Int] {
+        Dictionary(grouping: allPapers, by: \.subjectId).mapValues(\.count)
+    }
 
     private let columns = [
         GridItem(.flexible(), spacing: 14),
@@ -24,7 +29,7 @@ struct LevelBrowseView: View {
                         LazyVGrid(columns: columns, spacing: 14) {
                             ForEach(subjects) { subject in
                                 NavigationLink(value: subject) {
-                                    SubjectCard(subject: subject)
+                                    SubjectCard(subject: subject, paperCount: paperCountsBySubject[subject.id])
                                 }
                                 .buttonStyle(PressableCardStyle())
                             }
@@ -91,8 +96,10 @@ struct LevelBrowseView: View {
     private func load() async {
         do {
             subjects = try await catalog.subjects(for: level)
+            allPapers = try await catalog.papers(for: level)
         } catch {
             subjects = []
+            allPapers = []
         }
         isLoading = false
     }

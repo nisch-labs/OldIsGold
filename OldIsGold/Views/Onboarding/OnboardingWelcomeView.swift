@@ -38,6 +38,7 @@ struct OnboardingWelcomeView: View {
                     .textCase(.uppercase)
                 TextField("Your name", text: $name)
                     .font(DS.Typography.body())
+                    .foregroundStyle(DS.Palette.ink900)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 14)
                     .background(

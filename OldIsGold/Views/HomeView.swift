@@ -4,7 +4,6 @@ import SwiftData
 struct HomeView: View {
     @Environment(\.paperCatalog) private var catalog
     @State private var subjects: [Subject] = []
-    @State private var recentPapers: [Paper] = []
     @State private var allPapers: [Paper] = []
     @State private var isLoading = true
     @State private var searchText: String = ""
@@ -15,7 +14,17 @@ struct HomeView: View {
         return allPapers.filter { ids.contains($0.id) }
     }
 
+    private var continueReadingPaper: Paper? {
+        guard let recent = recents.first else { return nil }
+        return allPapers.first { $0.id == recent.paperId }
+    }
+
+    private var paperCountsBySubject: [String: Int] {
+        Dictionary(grouping: allPapers, by: \.subjectId).mapValues(\.count)
+    }
+
     @Query(sort: \FavoritePaper.savedAt, order: .reverse) private var bookmarks: [FavoritePaper]
+    @Query(sort: \RecentlyOpenedPaper.openedAt, order: .reverse) private var recents: [RecentlyOpenedPaper]
     @Query private var preferences: [UserPreferences]
 
     private let columns = [
@@ -100,7 +109,7 @@ struct HomeView: View {
                 LazyVGrid(columns: columns, spacing: 14) {
                     ForEach(displayedSubjects()) { subject in
                         NavigationLink(value: subject) {
-                            SubjectCard(subject: subject)
+                            SubjectCard(subject: subject, paperCount: paperCountsBySubject[subject.id])
                         }
                         .buttonStyle(PressableCardStyle())
                     }
@@ -113,7 +122,7 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 14) {
             sectionHeader(title: "Continue Reading", subtitle: nil, trailing: nil)
 
-            if let paper = recentPapers.first {
+            if let paper = continueReadingPaper {
                 NavigationLink(value: paper) {
                     PaperCard(paper: paper)
                 }
@@ -250,7 +259,6 @@ struct HomeView: View {
             subjects = []
             allPapers = []
         }
-        recentPapers = []
         isLoading = false
     }
 }

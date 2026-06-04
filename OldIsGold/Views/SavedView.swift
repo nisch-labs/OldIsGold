@@ -3,8 +3,13 @@ import SwiftData
 
 struct SavedView: View {
     @Query(sort: \FavoritePaper.savedAt, order: .reverse) private var bookmarks: [FavoritePaper]
+    @Query(sort: \DownloadedPaper.downloadedAt, order: .reverse) private var downloads: [DownloadedPaper]
+    @Query(sort: \RecentlyOpenedPaper.openedAt, order: .reverse) private var recents: [RecentlyOpenedPaper]
+
     @State private var tab: Tab = .bookmarked
     @State private var bookmarkedPapers: [Paper] = []
+    @State private var downloadedPapers: [Paper] = []
+    @State private var recentPapers: [Paper] = []
 
     @Environment(\.paperCatalog) private var catalog
 
@@ -15,6 +20,14 @@ struct SavedView: View {
         var id: String { rawValue }
     }
 
+    private var papersForCurrentTab: [Paper] {
+        switch tab {
+        case .bookmarked: return bookmarkedPapers
+        case .downloaded: return downloadedPapers
+        case .recent:     return Array(recentPapers.prefix(5))
+        }
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -23,15 +36,11 @@ struct SavedView: View {
                     tabBar
 
                     VStack(spacing: 10) {
-                        if bookmarks.isEmpty {
-                            EmptyHint(
-                                icon: "bookmark",
-                                title: "Nothing saved yet",
-                                subtitle: "Tap the bookmark icon on any paper to save it here."
-                            )
-                            .padding(.top, 8)
+                        if papersForCurrentTab.isEmpty {
+                            emptyState
+                                .padding(.top, 8)
                         } else {
-                            ForEach(bookmarkedPapers, id: \.id) { paper in
+                            ForEach(papersForCurrentTab, id: \.id) { paper in
                                 NavigationLink(value: paper) {
                                     PaperCard(paper: paper, compact: true)
                                 }
@@ -50,7 +59,9 @@ struct SavedView: View {
             .navigationDestination(for: Paper.self) { paper in
                 PDFViewerView(paper: paper)
             }
-            .task(id: bookmarks.map(\.paperId)) { await load() }
+            .task(id: bookmarks.map(\.paperId)) { await loadBookmarks() }
+            .task(id: downloads.map(\.paperId)) { await loadDownloads() }
+            .task(id: recents.map(\.paperId)) { await loadRecents() }
         }
     }
 
@@ -71,12 +82,38 @@ struct SavedView: View {
         }
     }
 
-    private func load() async {
-        let ids = bookmarks.map(\.paperId)
-        do {
-            bookmarkedPapers = try await catalog.papers(ids: ids)
-        } catch {
-            bookmarkedPapers = []
+    private var emptyState: EmptyHint {
+        switch tab {
+        case .bookmarked:
+            return EmptyHint(
+                icon: "bookmark",
+                title: "Nothing bookmarked",
+                subtitle: "Tap the bookmark icon on any paper to save it here."
+            )
+        case .downloaded:
+            return EmptyHint(
+                icon: "arrow.down.circle",
+                title: "Nothing downloaded",
+                subtitle: "Tap the download icon on any paper to keep it offline."
+            )
+        case .recent:
+            return EmptyHint(
+                icon: "clock.arrow.circlepath",
+                title: "No recent papers",
+                subtitle: "Open any paper to see it here."
+            )
         }
+    }
+
+    private func loadBookmarks() async {
+        bookmarkedPapers = (try? await catalog.papers(ids: bookmarks.map(\.paperId))) ?? []
+    }
+
+    private func loadDownloads() async {
+        downloadedPapers = (try? await catalog.papers(ids: downloads.map(\.paperId))) ?? []
+    }
+
+    private func loadRecents() async {
+        recentPapers = (try? await catalog.papers(ids: recents.map(\.paperId))) ?? []
     }
 }

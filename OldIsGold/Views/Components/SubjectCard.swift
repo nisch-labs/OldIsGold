@@ -3,6 +3,7 @@ import SwiftUI
 struct SubjectCard: View {
     let subject: Subject
     var gradient: GradientPair = DS.CardGradient.primary
+    var paperCount: Int? = nil
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -10,9 +11,17 @@ struct SubjectCard: View {
                 .fill(gradient.linear)
 
             VStack(alignment: .leading, spacing: 14) {
-                Image(systemName: subject.iconSystemName)
-                    .font(.system(size: 22, weight: .semibold))
-                    .foregroundStyle(.white)
+                HStack(alignment: .top) {
+                    Image(systemName: subject.iconSystemName)
+                        .font(.system(size: 22, weight: .semibold))
+                        .foregroundStyle(.white)
+                    Spacer()
+                    if let paperCount {
+                        Text("\(paperCount)")
+                            .font(DS.Typography.headline())
+                            .foregroundStyle(.white)
+                    }
+                }
                 Spacer(minLength: 0)
                 Text(subject.name)
                     .font(DS.Typography.headline())
