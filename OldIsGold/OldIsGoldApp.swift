@@ -1,21 +1,25 @@
-//
-//  OldIsGoldApp.swift
-//  OldIsGold
-//
-//  Created by Nischal Niroula on 23/5/2026.
-//
-
 import SwiftUI
 import SwiftData
 
+#if canImport(FirebaseCore)
+import FirebaseCore
+#endif
+
 @main
 struct OldIsGoldApp: App {
+    init() {
+        #if canImport(FirebaseCore)
+        FirebaseApp.configure()
+        #endif
+    }
+
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            FavoritePaper.self,
+            DownloadedPaper.self,
+            UserPreferences.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
         do {
             return try ModelContainer(for: schema, configurations: [modelConfiguration])
         } catch {
@@ -25,8 +29,17 @@ struct OldIsGoldApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environment(\.paperCatalog, makeCatalog())
         }
         .modelContainer(sharedModelContainer)
+    }
+
+    private func makeCatalog() -> PaperCatalog {
+        #if canImport(FirebaseFirestore)
+        return FirestorePaperCatalog()
+        #else
+        return MockPaperCatalog()
+        #endif
     }
 }

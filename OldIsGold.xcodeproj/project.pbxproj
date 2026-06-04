@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		375C28AB2FD0F15100EA8BD8 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 375C28AA2FD0F15100EA8BD8 /* FirebaseFirestore */; };
+		375C28AD2FD0F15100EA8BD8 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 375C28AC2FD0F15100EA8BD8 /* FirebaseStorage */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		375C26BD2FC17C4600EA8BD8 /* OldIsGold.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OldIsGold.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +28,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				375C28AB2FD0F15100EA8BD8 /* FirebaseFirestore in Frameworks */,
+				375C28AD2FD0F15100EA8BD8 /* FirebaseStorage in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +72,8 @@
 			);
 			name = OldIsGold;
 			packageProductDependencies = (
+				375C28AA2FD0F15100EA8BD8 /* FirebaseFirestore */,
+				375C28AC2FD0F15100EA8BD8 /* FirebaseStorage */,
 			);
 			productName = OldIsGold;
 			productReference = 375C26BD2FC17C4600EA8BD8 /* OldIsGold.app */;
@@ -94,6 +103,9 @@
 			);
 			mainGroup = 375C26B42FC17C4600EA8BD8;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				375C28A92FD0F15100EA8BD8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 375C26BE2FC17C4600EA8BD8 /* Products */;
 			projectDirPath = "";
@@ -332,6 +344,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		375C28A92FD0F15100EA8BD8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.14.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		375C28AA2FD0F15100EA8BD8 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 375C28A92FD0F15100EA8BD8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		375C28AC2FD0F15100EA8BD8 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 375C28A92FD0F15100EA8BD8 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 375C26B52FC17C4600EA8BD8 /* Project object */;
 }
