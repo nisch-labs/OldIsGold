@@ -2,32 +2,33 @@ import SwiftUI
 
 enum DS {
     enum Palette {
-        static let background  = Color(hex: "#FEFEFE")
-        static let surface     = Color.white
-        static let surfaceTint = Color(hex: "#F4F6FB")
-        static let surfaceMuted = Color(hex: "#EEF1F8")
+        static let background   = Color(lightHex: "#FEFEFE", darkHex: "#0F1115")
+        static let surface      = Color(lightHex: "#FFFFFF", darkHex: "#1A1D24")
+        static let surfaceTint  = Color(lightHex: "#F4F6FB", darkHex: "#22262F")
+        static let surfaceMuted = Color(lightHex: "#EEF1F8", darkHex: "#2A2E37")
 
-        static let blueDeep    = Color(hex: "#2C6C9A")
-        static let blueDeepSoft = Color(hex: "#DCE7F0")
-        static let blueBright  = Color(hex: "#3F95EF")
-        static let blueBrightSoft = Color(hex: "#DCEAFB")
-        static let mustard     = Color(hex: "#EEC25E")
-        static let mustardSoft = Color(hex: "#FAEFD2")
-        static let crimson     = Color(hex: "#C72E5C")
-        static let crimsonSoft = Color(hex: "#F5DCE5")
-        static let wine        = Color(hex: "#7C2D4F")
-        static let wineSoft    = Color(hex: "#EAD7DF")
+        // Most brand colors stay constant across modes; the primary blue darkens to navy in dark mode.
+        static let blueDeep        = Color(hex: "#2C6C9A")
+        static let blueDeepSoft    = Color(lightHex: "#DCE7F0", darkHex: "#1A3D5C")
+        static let blueBright      = Color(lightHex: "#3F95EF", darkHex: "#2C4A7C")
+        static let blueBrightSoft  = Color(lightHex: "#DCEAFB", darkHex: "#1E3A56")
+        static let mustard         = Color(hex: "#EEC25E")
+        static let mustardSoft     = Color(lightHex: "#FAEFD2", darkHex: "#3A2E1A")
+        static let crimson         = Color(hex: "#C72E5C")
+        static let crimsonSoft     = Color(lightHex: "#F5DCE5", darkHex: "#3D1A28")
+        static let wine            = Color(hex: "#7C2D4F")
+        static let wineSoft        = Color(lightHex: "#EAD7DF", darkHex: "#2E1622")
 
         static let blue        = blueBright
         static let blueSoft    = blueBrightSoft
         static let coral       = crimson
         static let coralSoft   = crimsonSoft
 
-        static let ink900 = Color(hex: "#111827")
-        static let ink700 = Color(hex: "#374151")
-        static let ink500 = Color(hex: "#6B7280")
-        static let ink300 = Color(hex: "#D1D5DB")
-        static let hairline = Color(hex: "#E5E7EB")
+        static let ink900   = Color(lightHex: "#111827", darkHex: "#F2F4F8")
+        static let ink700   = Color(lightHex: "#374151", darkHex: "#D5D9E0")
+        static let ink500   = Color(lightHex: "#6B7280", darkHex: "#9CA3B0")
+        static let ink300   = Color(lightHex: "#D1D5DB", darkHex: "#4A505B")
+        static let hairline = Color(lightHex: "#E5E7EB", darkHex: "#2F333D")
 
         static let success = Color(hex: "#16A34A")
         static let warning = Color(hex: "#F59E0B")
@@ -86,7 +87,10 @@ extension DS {
     }
 
     enum CardGradient {
-        static let primary    = GradientPair(dark: Color(hex: "#3F95EF"), light: Color(hex: "#7DB8F8"))
+        static let primary    = GradientPair(
+            dark:  Color(lightHex: "#3F95EF", darkHex: "#1E3A6E"),
+            light: Color(lightHex: "#7DB8F8", darkHex: "#3D5C8E")
+        )
         static let mustard    = GradientPair(dark: Color(hex: "#C99728"), light: Color(hex: "#F4D080"))
         static let crimson    = GradientPair(dark: Color(hex: "#A22147"), light: Color(hex: "#DC5275"))
         static let wine       = GradientPair(dark: Color(hex: "#5F2240"), light: Color(hex: "#A24471"))

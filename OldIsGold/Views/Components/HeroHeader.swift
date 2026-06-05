@@ -57,7 +57,7 @@ struct HeroHeader: View {
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 12)
-            .background(Capsule().fill(.white))
+            .background(Capsule().fill(DS.Palette.surface))
         }
         .padding(20)
         .background {

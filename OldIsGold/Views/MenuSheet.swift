@@ -109,7 +109,7 @@ private struct MenuRow: View {
     }
 }
 
-private struct LevelPickerView: View {
+struct LevelPickerView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Query private var preferences: [UserPreferences]
@@ -166,7 +166,7 @@ private struct LevelPickerView: View {
     }
 }
 
-private struct FavoriteSubjectsPickerView: View {
+struct FavoriteSubjectsPickerView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var preferences: [UserPreferences]
 
