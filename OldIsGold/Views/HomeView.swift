@@ -2,12 +2,14 @@ import SwiftUI
 import SwiftData
 
 struct HomeView: View {
+    @Binding var navPath: NavigationPath
+    let onOpenMenu: () -> Void
+
     @Environment(\.paperCatalog) private var catalog
     @State private var subjects: [Subject] = []
     @State private var allPapers: [Paper] = []
     @State private var isLoading = true
     @State private var searchText: String = ""
-    @State private var showMenu: Bool = false
 
     private var bookmarkedPapers: [Paper] {
         let ids = Set(bookmarks.map(\.paperId))
@@ -37,14 +39,14 @@ struct HomeView: View {
     private var greetingName: String { prefs?.name ?? "there" }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $navPath) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     HeroHeader(
                         greeting: greetingHeader,
                         name: greetingName,
                         searchText: $searchText,
-                        onMenu: { showMenu = true }
+                        onMenu: onOpenMenu
                     )
 
                     if trimmedQuery.isEmpty {
@@ -70,10 +72,15 @@ struct HomeView: View {
             .navigationDestination(for: Paper.self) { paper in
                 PDFViewerView(paper: paper)
             }
-            .task(id: activeLevel) { await load() }
-            .sheet(isPresented: $showMenu) {
-                MenuSheet()
+            .navigationDestination(for: MenuDestination.self) { dest in
+                switch dest {
+                case .level:     LevelPickerView()
+                case .favorites: FavoriteSubjectsPickerView()
+                case .settings:  SettingsView()
+                case .about:     AboutView()
+                }
             }
+            .task(id: activeLevel) { await load() }
         }
     }
 

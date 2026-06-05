@@ -3,16 +3,50 @@ import SwiftUI
 struct RootTabView: View {
     @State private var selection: Tab = .home
     @State private var isTabBarHidden: Bool = false
+    @State private var isMenuOpen: Bool = false
+    @State private var homeNavPath = NavigationPath()
+
+    private let drawerWidth: CGFloat = 280
 
     enum Tab: Hashable {
         case home, browse, search, saved, profile
     }
 
     var body: some View {
+        GeometryReader { proxy in
+            ZStack(alignment: .trailing) {
+                tabSurface
+                    .frame(width: proxy.size.width, height: proxy.size.height)
+                    .offset(x: isMenuOpen ? -drawerWidth : 0)
+                    .allowsHitTesting(!isMenuOpen)
+
+                Color.black
+                    .opacity(isMenuOpen ? 0.25 : 0)
+                    .ignoresSafeArea()
+                    .allowsHitTesting(isMenuOpen)
+                    .onTapGesture { isMenuOpen = false }
+
+                SideMenu(
+                    onSelect: handleSelection(_:),
+                    onClose: { isMenuOpen = false }
+                )
+                .frame(width: drawerWidth)
+                .offset(x: isMenuOpen ? 0 : drawerWidth)
+            }
+            .animation(.easeInOut(duration: 0.28), value: isMenuOpen)
+        }
+        .background(DS.Palette.background.ignoresSafeArea())
+    }
+
+    private var tabSurface: some View {
         ZStack(alignment: .bottom) {
             Group {
                 switch selection {
-                case .home:    HomeView()
+                case .home:
+                    HomeView(
+                        navPath: $homeNavPath,
+                        onOpenMenu: { isMenuOpen = true }
+                    )
                 case .browse:  BrowseView()
                 case .search:  SearchView()
                 case .saved:   SavedView()
@@ -34,6 +68,12 @@ struct RootTabView: View {
                 isTabBarHidden = hidden
             }
         }
+    }
+
+    private func handleSelection(_ destination: MenuDestination) {
+        isMenuOpen = false
+        selection = .home
+        homeNavPath.append(destination)
     }
 }
 
