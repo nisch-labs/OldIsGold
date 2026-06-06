@@ -5,8 +5,6 @@ struct PaperCard: View {
     var compact: Bool = false
 
     private var accent: AccentPair { DS.Accent.primary }
-    // Pill text stays bright in dark mode so it reads against the deep-navy soft bg.
-    private let labelTint = Color(lightHex: "#3F95EF", darkHex: "#7DB8F8")
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -15,7 +13,7 @@ struct PaperCard: View {
 
             VStack(alignment: .leading, spacing: 10) {
                 LabelPill(title: paper.category.displayName,
-                          tint: labelTint,
+                          tint: accent.solid,
                           softTint: accent.soft)
 
                 VStack(alignment: .leading, spacing: 4) {

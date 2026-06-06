@@ -1,12 +1,12 @@
 import SwiftUI
 
 struct PrimaryButtonStyle: ButtonStyle {
-    var tint: Color = DS.Palette.blue
+    var tint: Color = DS.Palette.buttonFill
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(DS.Typography.subhead())
-            .foregroundStyle(.white)
+            .foregroundStyle(DS.Palette.buttonText)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 16)
             .background(
