@@ -37,10 +37,10 @@ struct SideMenu: View {
                     section("Help") {
                         urlRow(icon: "envelope.fill",
                                title: "Help & Feedback",
-                               url: URL(string: "mailto:hello@oldisgold.app?subject=OldIsGold%20feedback")!)
+                               url: URL(string: "mailto:nisch.dev@gmail.com?subject=OldIsGold%20feedback")!)
                         urlRow(icon: "lock.shield.fill",
                                title: "Privacy Policy",
-                               url: URL(string: "https://oldisgold.app/privacy")!)
+                               url: URL(string: "https://www.nixfolio.com/oldisgold/legal")!)
                         pushRow(icon: "info.circle.fill",
                                 title: "About OldIsGold",
                                 subtitle: nil,
