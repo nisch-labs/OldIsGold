@@ -95,8 +95,10 @@ struct LevelBrowseView: View {
 
     private func load() async {
         do {
-            subjects = try await catalog.subjects(for: level)
-            allPapers = try await catalog.papers(for: level)
+            async let subj = catalog.subjects(for: level)
+            async let pap  = catalog.papers(for: level)
+            subjects  = try await subj
+            allPapers = try await pap
         } catch {
             subjects = []
             allPapers = []

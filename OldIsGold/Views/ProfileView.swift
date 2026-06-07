@@ -52,13 +52,13 @@ struct ProfileView: View {
 
                     sectionLabel("About")
                     cardGroup {
-                        Link(destination: URL(string: "mailto:hello@oldisgold.app?subject=OldIsGold%20feedback")!) {
+                        Link(destination: URL(string: "mailto:nisch.dev@gmail.com?subject=OldIsGold%20feedback")!) {
                             row(icon: "envelope.fill",
                                 title: "Help & Feedback",
                                 trailing: nil)
                         }
                         Divider().background(DS.Palette.hairline).padding(.leading, 52)
-                        Link(destination: URL(string: "https://oldisgold.app/privacy")!) {
+                        Link(destination: URL(string: "https://www.nixfolio.com/oldisgold/legal")!) {
                             row(icon: "lock.shield.fill",
                                 title: "Privacy Policy",
                                 trailing: nil)

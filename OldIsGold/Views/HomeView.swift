@@ -260,8 +260,10 @@ struct HomeView: View {
 
     private func load() async {
         do {
-            subjects = try await catalog.subjects(for: activeLevel)
-            allPapers = try await catalog.papers(for: activeLevel)
+            async let subj = catalog.subjects(for: activeLevel)
+            async let pap  = catalog.papers(for: activeLevel)
+            subjects  = try await subj
+            allPapers = try await pap
         } catch {
             subjects = []
             allPapers = []

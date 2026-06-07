@@ -2,16 +2,21 @@ import SwiftUI
 
 enum DS {
     enum Palette {
-        static let background   = Color(lightHex: "#FEFEFE", darkHex: "#0F1115")
-        static let surface      = Color(lightHex: "#FFFFFF", darkHex: "#1A1D24")
-        static let surfaceTint  = Color(lightHex: "#F4F6FB", darkHex: "#22262F")
-        static let surfaceMuted = Color(lightHex: "#EEF1F8", darkHex: "#2A2E37")
+        static let background   = Color(lightHex: "#F8F8F7", darkHex: "#1A1A1A")
+        static let surface      = Color(lightHex: "#FFFFFF", darkHex: "#252525")
+        static let surfaceTint  = Color(lightHex: "#EFEFEF", darkHex: "#2F2F2F")
+        static let surfaceMuted = Color(lightHex: "#EFEFEF", darkHex: "#2A2A2A")
 
-        // Most brand colors stay constant across modes; the primary blue darkens to navy in dark mode.
-        static let blueDeep        = Color(hex: "#2C6C9A")
-        static let blueDeepSoft    = Color(lightHex: "#DCE7F0", darkHex: "#1A3D5C")
-        static let blueBright      = Color(lightHex: "#3F95EF", darkHex: "#2C4A7C")
-        static let blueBrightSoft  = Color(lightHex: "#DCEAFB", darkHex: "#1E3A56")
+        // Brand accent is now gold; "blue" tokens kept as aliases so call sites don't need to churn.
+        // Dark-mode gold is intentionally muted — pale gold on near-black was overwhelming.
+        static let goldAccent      = Color(lightHex: "#B8902B", darkHex: "#C9A35A")
+        static let goldAccentSoft  = Color(lightHex: "#E8C97A", darkHex: "#7F6322")
+
+        // Legacy brand pairs kept available for the rare non-primary usage; aliased through.
+        static let blueBright      = goldAccent
+        static let blueBrightSoft  = goldAccentSoft
+        static let blueDeep        = goldAccent
+        static let blueDeepSoft    = goldAccentSoft
         static let mustard         = Color(hex: "#EEC25E")
         static let mustardSoft     = Color(lightHex: "#FAEFD2", darkHex: "#3A2E1A")
         static let crimson         = Color(hex: "#C72E5C")
@@ -19,16 +24,20 @@ enum DS {
         static let wine            = Color(hex: "#7C2D4F")
         static let wineSoft        = Color(lightHex: "#EAD7DF", darkHex: "#2E1622")
 
-        static let blue        = blueBright
-        static let blueSoft    = blueBrightSoft
+        static let blue        = goldAccent
+        static let blueSoft    = goldAccentSoft
         static let coral       = crimson
         static let coralSoft   = crimsonSoft
 
-        static let ink900   = Color(lightHex: "#111827", darkHex: "#F2F4F8")
-        static let ink700   = Color(lightHex: "#374151", darkHex: "#D5D9E0")
-        static let ink500   = Color(lightHex: "#6B7280", darkHex: "#9CA3B0")
-        static let ink300   = Color(lightHex: "#D1D5DB", darkHex: "#4A505B")
-        static let hairline = Color(lightHex: "#E5E7EB", darkHex: "#2F333D")
+        static let ink900   = Color(lightHex: "#2C2C2C", darkHex: "#F5F5F5")
+        static let ink700   = Color(lightHex: "#5C5C5C", darkHex: "#CCCCCC")
+        static let ink500   = Color(lightHex: "#888888", darkHex: "#999999")
+        static let ink300   = Color(lightHex: "#AAAAAA", darkHex: "#666666")
+        static let hairline = Color(lightHex: "#E5E5E5", darkHex: "#333333")
+
+        // Primary CTA buttons + tab-bar selected pill use a high-contrast neutral, not the accent.
+        static let buttonFill = Color(lightHex: "#2C2C2C", darkHex: "#F5F5F5")
+        static let buttonText = Color(lightHex: "#FFFFFF", darkHex: "#1A1A1A")
 
         static let success = Color(hex: "#16A34A")
         static let warning = Color(hex: "#F59E0B")
@@ -88,8 +97,8 @@ extension DS {
 
     enum CardGradient {
         static let primary    = GradientPair(
-            dark:  Color(lightHex: "#3F95EF", darkHex: "#1E3A6E"),
-            light: Color(lightHex: "#7DB8F8", darkHex: "#3D5C8E")
+            dark:  Color(lightHex: "#B8902B", darkHex: "#C9A35A"),
+            light: Color(lightHex: "#E8C97A", darkHex: "#8F6F1F")
         )
         static let mustard    = GradientPair(dark: Color(hex: "#C99728"), light: Color(hex: "#F4D080"))
         static let crimson    = GradientPair(dark: Color(hex: "#A22147"), light: Color(hex: "#DC5275"))

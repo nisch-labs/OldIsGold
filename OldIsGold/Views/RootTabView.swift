@@ -136,12 +136,12 @@ private struct TabBarButton: View {
                         .lineLimit(1)
                 }
             }
-            .foregroundStyle(isSelected ? Color.white : DS.Palette.ink500)
+            .foregroundStyle(isSelected ? DS.Palette.buttonText : DS.Palette.ink500)
             .padding(.horizontal, isSelected ? 14 : 10)
             .padding(.vertical, 10)
             .frame(maxWidth: isSelected ? .infinity : nil)
             .background(
-                Capsule().fill(isSelected ? DS.Palette.blue : Color.clear)
+                Capsule().fill(isSelected ? DS.Palette.buttonFill : Color.clear)
             )
         }
         .buttonStyle(.plain)
